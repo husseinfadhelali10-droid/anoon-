@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="theme-color" content="#1f4d2b">
+<title>تصميم وصيانة الحدائق - تواصل معنا الآن</title>
+<style>
+  :root{
+    --green-dark:#1f4d2b;
+    --green-mid:#2e7d44;
+    --green-light:#7cb892;
+    --green-soft:#e8f3ec;
+    --beige:#f5efe2;
+    --sand:#d9c9a7;
+    --earth:#8a6d3b;
+    --white:#ffffff;
+    --text:#1a2e1f;
+    --error:#c0392b;
+    --shadow:0 10px 30px rgba(31,77,43,.15);
+    --shadow-lg:0 20px 50px rgba(31,77,43,.25);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+
+  body{
+    font-family:'Segoe UI','Tahoma',-apple-system,BlinkMacSystemFont,sans-serif;
+    background:var(--white);color:var(--text);
+    line-height:1.7;font-size:17px;overflow-x:hidden;
+  }
+
+  /* ===== Header ===== */
+  .site-header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(255,255,255,.95);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    padding:10px 18px;
+    box-shadow:0 2px 12px rgba(0,0,0,.06);
+    display:flex;align-items:center;justify-content:center;gap:12px;
+  }
+  .site-header img{height:42px;width:auto;}
+  .site-header .brand{font-size:1.05rem;font-weight:800;color:var(--green-dark);}
+
+  section{
+    min-height:100vh;width:100%;
+    padding:80px 18px 50px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .container{width:100%;max-width:1100px;margin:0 auto;}
+
+  /* ===== Hero ===== */
+  #hero{background:linear-gradient(135deg,var(--green-soft) 0%,var(--beige) 100%);}
+  .hero-grid{display:grid;grid-template-columns:1fr;gap:25px;align-items:center;}
+  .hero-image{
+    width:100%;height:260px;border-radius:18px;
+    background-image:url('WhatsApp Image 2026-04-19 at 6.21.21 PM.jpeg');
+    background-size:cover;background-position:center;background-repeat:no-repeat;
+    box-shadow:var(--shadow-lg);
+  }
+  .hero-content h1{font-size:1.85rem;color:var(--green-dark);line-height:1.3;margin-bottom:16px;font-weight:800;}
+  .hero-content p.lead{font-size:1.05rem;color:#3d4a3f;margin-bottom:20px;}
+
+  .services-list{
+    list-style:none;margin-bottom:26px;
+    display:grid;grid-template-columns:1fr;gap:9px;
+  }
+  .services-list li{
+    background:var(--white);padding:13px 16px;border-radius:12px;
+    border-right:5px solid var(--green-mid);
+    font-size:1rem;font-weight:600;color:var(--green-dark);
+    box-shadow:0 4px 10px rgba(0,0,0,.04);
+    display:flex;align-items:center;gap:10px;
+  }
+  .services-list li::before{
+    content:"";width:9px;height:9px;background:var(--green-light);
+    border-radius:50%;flex-shrink:0;
+  }
+
+  /* ===== CTA ===== */
+  .cta-btn{
+    display:block;background:var(--green-dark);color:var(--white);
+    font-size:1.2rem;font-weight:800;padding:18px 30px;
+    border-radius:14px;border:none;cursor:pointer;
+    text-align:center;width:100%;box-shadow:var(--shadow);
+    transition:all .25s ease;font-family:inherit;
+  }
+  .cta-btn:hover,.cta-btn:active{background:var(--green-mid);transform:translateY(-2px);}
+
+  /* ===== Section: Sprinklers (ChatGPT image) ===== */
+  #sprinklers{background:var(--white);}
+  .sprinklers-grid{display:grid;grid-template-columns:1fr;gap:25px;align-items:center;}
+  .sprinklers-image{
+    width:100%;height:280px;border-radius:18px;
+    background-image:url('ChatGPT Image Apr 26, 2026, 03_05_28 AM.png');
+    background-size:cover;background-position:center;background-repeat:no-repeat;
+    box-shadow:var(--shadow-lg);
+  }
+  .sprinklers-content h2{
+    font-size:2.1rem;color:var(--green-dark);
+    margin-bottom:14px;font-weight:900;line-height:1.2;
+  }
+  .sprinklers-content p{font-size:1.05rem;margin-bottom:20px;color:#3d4a3f;}
+
+  .features-buttons{
+    display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:26px;
+  }
+  .feature-btn{
+    background:var(--green-soft);
+    color:var(--green-dark);
+    border:2px solid var(--green-light);
+    border-radius:14px;
+    padding:16px 20px;
+    cursor:pointer;
+    text-align:right;
+    font-family:inherit;
+    box-shadow:0 4px 12px rgba(31,77,43,.08);
+    transition:all .25s ease;
+    display:flex;flex-direction:column;align-items:flex-start;gap:4px;
+  }
+  .feature-btn:hover,.feature-btn:active{
+    background:var(--white);
+    border-color:var(--green-mid);
+    transform:translateY(-2px);
+    box-shadow:0 8px 18px rgba(31,77,43,.12);
+  }
+  .feat-title{font-size:1.2rem;font-weight:800;line-height:1.3;color:var(--green-dark);}
+  .feat-sub{font-size:.92rem;font-weight:500;color:#3d4a3f;opacity:.85;}
+
+  /* ===== Pathway Section ===== */
+  #pathway{background:var(--beige);}
+  .pathway-grid{display:grid;grid-template-columns:1fr;gap:25px;align-items:center;}
+  .pathway-image{
+    width:100%;height:260px;border-radius:18px;
+    background-image:url('WhatsApp Image 2026-04-19 at 6.21.20 PM (1).jpeg');
+    background-size:cover;background-position:center;background-repeat:no-repeat;
+    box-shadow:var(--shadow-lg);
+  }
+  .pathway-content h2{font-size:1.7rem;color:var(--green-dark);margin-bottom:14px;font-weight:800;}
+  .pathway-content p{font-size:1.05rem;margin-bottom:20px;color:#3d4a3f;}
+  .pathway-features{
+    list-style:none;margin-bottom:26px;display:grid;gap:9px;
+  }
+  .pathway-features li{
+    background:var(--white);padding:13px 16px;border-radius:12px;
+    border-right:5px solid var(--earth);
+    font-size:1rem;font-weight:600;color:var(--green-dark);
+    box-shadow:0 4px 10px rgba(0,0,0,.04);
+  }
+
+  /* ===== Lawn Section ===== */
+  #lawn{background:var(--white);}
+  .lawn-grid{display:grid;grid-template-columns:1fr;gap:25px;align-items:center;}
+  .lawn-image{
+    width:100%;height:260px;border-radius:18px;
+    background-image:url('WhatsApp Image 2026-04-19 at 6.21.20 PM.jpeg');
+    background-size:cover;background-position:center;background-repeat:no-repeat;
+    box-shadow:var(--shadow-lg);
+  }
+  .lawn-content h2{font-size:1.7rem;color:var(--green-dark);margin-bottom:14px;font-weight:800;}
+  .lawn-content p{font-size:1.05rem;margin-bottom:20px;color:#3d4a3f;}
+  .lawn-features{
+    list-style:none;margin-bottom:26px;display:grid;gap:9px;
+  }
+  .lawn-features li{
+    background:var(--green-soft);padding:13px 16px;border-radius:12px;
+    font-size:1rem;font-weight:600;color:var(--green-dark);
+    display:flex;align-items:center;gap:11px;
+  }
+  .lawn-features li::before{
+    content:"✓";background:var(--green-mid);color:var(--white);
+    width:26px;height:26px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:bold;flex-shrink:0;font-size:.9rem;
+  }
+
+  /* ===== Form ===== */
+  #contact{
+    background:linear-gradient(135deg,var(--beige) 0%,var(--green-soft) 100%);
+    padding:80px 14px 50px;
+  }
+  .form-card{
+    background:var(--white);border-radius:22px;
+    padding:30px 22px;box-shadow:var(--shadow-lg);
+    width:100%;max-width:560px;margin:0 auto;
+  }
+  .form-card h2{
+    text-align:center;
+    margin-bottom:10px;
+    line-height:1.2;
+  }
+  .form-card h2 .main-line{
+    display:block;
+    font-size:2.2rem;
+    font-weight:900;
+    color:var(--green-dark);
+    letter-spacing:-.5px;
+  }
+  .form-card h2 .sub-line{
+    display:block;
+    font-size:1.25rem;
+    font-weight:700;
+    color:var(--green-mid);
+    margin-top:8px;
+  }
+  .form-card .subtitle{
+    text-align:center;font-size:1rem;color:#5a6b5e;margin-bottom:24px;
+  }
+  .form-group{margin-bottom:16px;}
+  .form-group label{
+    display:block;font-size:1rem;font-weight:700;
+    color:var(--green-dark);margin-bottom:7px;
+  }
+  .form-group input{
+    width:100%;padding:15px 16px;font-size:1.05rem;
+    border:2px solid #d4dfd6;border-radius:12px;
+    background:#fafbf9;color:var(--text);
+    font-family:inherit;transition:border-color .2s ease;
+    direction:ltr;text-align:right;
+  }
+  .form-group input[name="name"]{direction:rtl;text-align:right;}
+  .form-group input:focus{
+    outline:none;border-color:var(--green-mid);background:var(--white);
+  }
+  .form-group input.invalid{border-color:var(--error);background:#fff5f5;}
+  .error-msg{
+    color:var(--error);font-size:.9rem;margin-top:6px;
+    font-weight:600;display:none;
+  }
+  .error-msg.show{display:block;}
+
+  .submit-btn{
+    width:100%;background:var(--green-dark);color:var(--white);
+    font-size:1.3rem;font-weight:800;padding:20px;
+    border:none;border-radius:14px;cursor:pointer;
+    margin-top:8px;box-shadow:var(--shadow);
+    transition:all .25s ease;font-family:inherit;
+  }
+  .submit-btn:hover,.submit-btn:active{
+    background:var(--green-mid);transform:translateY(-2px);
+  }
+  .form-note{text-align:center;font-size:.95rem;color:#5a6b5e;margin-top:12px;}
+
+  .success-msg{
+    display:none;background:var(--green-soft);
+    border:2px solid var(--green-mid);color:var(--green-dark);
+    padding:25px;border-radius:14px;text-align:center;
+    font-size:1.15rem;font-weight:700;margin-top:20px;
+  }
+  .success-msg.show{display:block;animation:fadeIn .4s ease;}
+
+  @keyframes fadeIn{
+    from{opacity:0;transform:translateY(-10px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+
+  /* ===== Tablet ===== */
+  @media (min-width:600px){
+    body{font-size:18px;}
+    section{padding:90px 24px 70px;}
+    #contact{padding:90px 24px 70px;}
+    .site-header img{height:48px;}
+    .site-header .brand{font-size:1.2rem;}
+    .hero-image,.pathway-image,.lawn-image{height:340px;}
+    .sprinklers-image{height:380px;}
+    .hero-content h1{font-size:2.3rem;}
+    .sprinklers-content h2{font-size:2.7rem;}
+    .pathway-content h2,.lawn-content h2{font-size:2rem;}
+    .services-list{grid-template-columns:1fr 1fr;}
+    .features-buttons{grid-template-columns:1fr 1fr;}
+    .form-card{padding:40px 35px;}
+    .form-card h2 .main-line{font-size:2.8rem;}
+    .form-card h2 .sub-line{font-size:1.5rem;}
+    .cta-btn{font-size:1.35rem;padding:20px 40px;}
+    .submit-btn{font-size:1.45rem;padding:22px;}
+    .feat-title{font-size:1.25rem;}
+  }
+
+  /* ===== Desktop ===== */
+  @media (min-width:900px){
+    body{font-size:19px;}
+    section{padding:100px 30px 80px;}
+    #contact{padding:100px 30px 80px;}
+    .hero-grid,.sprinklers-grid,.pathway-grid,.lawn-grid{
+      grid-template-columns:1fr 1fr;gap:50px;
+    }
+    .hero-image,.pathway-image,.lawn-image{height:460px;}
+    .sprinklers-image{height:500px;}
+    .hero-content h1{font-size:3rem;}
+    .sprinklers-content h2{font-size:3.2rem;}
+    .pathway-content h2,.lawn-content h2{font-size:2.4rem;}
+    .features-buttons{grid-template-columns:1fr;}
+    .cta-btn{width:auto;min-width:300px;font-size:1.4rem;}
+    .form-card{padding:50px 45px;}
+    .form-card h2 .main-line{font-size:3.2rem;}
+    .form-card h2 .sub-line{font-size:1.6rem;}
+  }
+
+  @media (min-width:1024px){
+    .hero-content h1{font-size:3.3rem;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <img src="WhatsApp Image 2026-04-19 at 5.28.00 PM.jpeg" alt="شعار الشركة">
+  <span class="brand">تصميم وصيانة الحدائق</span>
+</header>
+
+<!-- ===== Hero ===== -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-image" role="img" aria-label="حديقة مرتبة"></div>
+      <div class="hero-content">
+        <h1>نحوّل مساحتك إلى مكان يعدّل مزاجك</h1>
+
+        <ul class="services-list">
+          <li>تصميم حدائق منزلية</li>
+          <li>صيانة وقص عشب</li>
+          <li>زراعة وترتيب الأشجار والزهور</li>
+          <li>تركيب مرشات وأنظمة سقي</li>
+          <li>إنارة وممرات خارجية</li>
+          <li>زيارات كشف وتخطيط حسب المساحة</li>
+        </ul>
+
+        <button class="cta-btn" data-scroll="contact">تواصل معنا الآن</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Sprinklers Section (ChatGPT image) ===== -->
+<section id="sprinklers">
+  <div class="container">
+    <div class="sprinklers-grid">
+      <div class="sprinklers-image" role="img" aria-label="مرشات ونباتات"></div>
+      <div class="sprinklers-content">
+        <h2>شغلها وطفيها</h2>
+        <p>نظام مرشات حديث وتوزيع مدروس للنباتات الظلية، تستلم حديقة جاهزة بدون عناء.</p>
+
+        <div class="features-buttons">
+          <button class="feature-btn" data-scroll="contact">
+            <span class="feat-title">بضغطة زر</span>
+            <span class="feat-sub">تشغيل وإطفاء فوري للمرشات</span>
+          </button>
+          <button class="feature-btn" data-scroll="contact">
+            <span class="feat-title">سقي بدون تعب</span>
+            <span class="feat-sub">نظام يوزّع الماي عنك</span>
+          </button>
+          <button class="feature-btn" data-scroll="contact">
+            <span class="feat-title">نباتات ظلية بأماكنها</span>
+            <span class="feat-sub">اختيار يناسب الشمس والظل</span>
+          </button>
+        </div>
+
+        <button class="cta-btn" data-scroll="contact">تواصل معنا الآن</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Pathway Section ===== -->
+<section id="pathway">
+  <div class="container">
+    <div class="pathway-grid">
+      <div class="pathway-content">
+        <h2>ممرات حجرية بانسيابية</h2>
+        <p>نصمّملك ممر يربط بين أجزاء الحديقة بشكل مريح للعين، ويعطي عمق وطابع للمكان حتى يصير الممر جزء من جمال التصميم.</p>
+
+        <ul class="pathway-features">
+          <li>اختيار حجر يناسب طابع الحديقة</li>
+          <li>انسيابية بالشكل تناسب المساحة</li>
+          <li>توزيع يربط الجلسة بالزراعة</li>
+          <li>تنفيذ نظيف ومتين يدوم سنين</li>
+        </ul>
+
+        <button class="cta-btn" data-scroll="contact">تواصل معنا الآن</button>
+      </div>
+      <div class="pathway-image" role="img" aria-label="ممر حجري"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Lawn Section ===== -->
+<section id="lawn">
+  <div class="container">
+    <div class="lawn-grid">
+      <div class="lawn-image" role="img" aria-label="عشب أخضر مرتب"></div>
+      <div class="lawn-content">
+        <h2>عشب أخضر طول السنة</h2>
+        <p>نتكفل بصيانة العشب بشكل دوري، حتى يضل بمظهر مرتب ولون أخضر ثابت بدون ما تشغل بالك.</p>
+
+        <ul class="lawn-features">
+          <li>قص دوري بحسب الموسم</li>
+          <li>إزالة الحشائش الضارة</li>
+          <li>تسميد ورعاية اللون</li>
+          <li>تنظيف الحواف والأطراف</li>
+        </ul>
+
+        <button class="cta-btn" data-scroll="contact">تواصل معنا الآن</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Form ===== -->
+<section id="contact">
+  <div class="form-card">
+    <h2>
+      <span class="main-line">المعاينة مجانية</span>
+      <span class="sub-line">نزورك لباب بيتك</span>
+    </h2>
+    <p class="subtitle">اكتب معلوماتك ونتواصل وياك حتى نعرف المساحة ونقترح عليك أفضل حل.</p>
+
+    <form id="leadForm" novalidate>
+      <div class="form-group">
+        <label for="name">الاسم الكامل</label>
+        <input type="text" id="name" name="name" required placeholder="اكتب اسمك" autocomplete="name">
+        <span class="error-msg" id="nameError">الرجاء كتابة الاسم</span>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">رقم الهاتف</label>
+        <input type="tel" id="phone" name="phone" required placeholder="07XXXXXXXXX" maxlength="11" inputmode="numeric" autocomplete="tel">
+        <span class="error-msg" id="phoneError">الرجاء إدخال رقم عراقي صحيح يبدأ بـ 07 ومكون من 11 رقم</span>
+      </div>
+
+      <button type="submit" class="submit-btn">ارسال</button>
+      <p class="form-note">نرد عليك بأقرب وقت ونحدد وياك التفاصيل.</p>
+    </form>
+
+    <div class="success-msg" id="successMsg">
+      تم استلام طلبك، راح نتواصل وياك قريباً.
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('[data-scroll]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.dataset.scroll);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  const form = document.getElementById('leadForm');
+  const successMsg = document.getElementById('successMsg');
+  const phoneInput = document.getElementById('phone');
+  const nameInput = document.getElementById('name');
+  const phoneError = document.getElementById('phoneError');
+  const nameError = document.getElementById('nameError');
+
+  phoneInput.addEventListener('input', (e) => {
+    e.target.value = e.target.value.replace(/[^0-9]/g, '');
+    if (e.target.classList.contains('invalid')) validatePhone();
+  });
+
+  nameInput.addEventListener('input', () => {
+    if (nameInput.classList.contains('invalid')) validateName();
+  });
+
+  function validatePhone(){
+    const value = phoneInput.value.trim();
+    const iraqiRegex = /^07[3-9][0-9]{8}$/;
+    if (!iraqiRegex.test(value)) {
+      phoneInput.classList.add('invalid');
+      phoneError.classList.add('show');
+      return false;
+    }
+    phoneInput.classList.remove('invalid');
+    phoneError.classList.remove('show');
+    return true;
+  }
+
+  function validateName(){
+    const value = nameInput.value.trim();
+    if (value.length < 2) {
+      nameInput.classList.add('invalid');
+      nameError.classList.add('show');
+      return false;
+    }
+    nameInput.classList.remove('invalid');
+    nameError.classList.remove('show');
+    return true;
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const okName = validateName();
+    const okPhone = validatePhone();
+    if (!okName || !okPhone) {
+      const firstInvalid = !okName ? nameInput : phoneInput;
+      firstInvalid.focus();
+      firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    form.style.display = 'none';
+    successMsg.classList.add('show');
+    successMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+</script>
+
+</body>
+</html>
